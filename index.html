@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasky Traky</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Mono&display=swap" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body data-theme="light">
+
+    <div class="app-container">
+        <nav class="main-nav" id="mainNav">
+            <div class="nav-logo">
+                <i class="material-icons">task_alt</i>
+                <span>Tasky Traky</span>
+            </div>
+            <a href="#dashboard" class="nav-link active" data-page="dashboard"><i class="material-icons">dashboard</i> Dashboard</a>
+            <a href="#tasks" class="nav-link" data-page="tasks"><i class="material-icons">list_alt</i> Tasks</a>
+            <a href="#analytics" class="nav-link" data-page="analytics"><i class="material-icons">analytics</i> Analytics</a>
+            <a href="#settings" class="nav-link" data-page="settings"><i class="material-icons">settings</i> Settings</a>
+        </nav>
+        
+        <div class="nav-overlay" id="navOverlay"></div>
+
+        <div style="display: flex; flex-direction: column; flex-grow: 1; width: 100%;">
+            <header class="mobile-header">
+                <button class="btn-icon" id="menuButton"><i class="material-icons">menu</i></button>
+                 <div class="logo">
+                    <i class="material-icons">task_alt</i>
+                    <span>Tasky Traky</span>
+                </div>
+                <div class="theme-switch-wrapper">
+                    <i class="material-icons">wb_sunny</i>
+                    <label class="theme-switch">
+                        <input type="checkbox" id="theme-toggle-mobile">
+                        <span class="slider"></span>
+                    </label>
+                    <i class="material-icons">nights_stay</i>
+                </div>
+            </header>
+
+            <main>
+                <div id="dashboard" class="page active">
+                    <h1>Dashboard</h1>
+                    <p class="text-secondary">Welcome back! Here's your progress summary.</p>
+                    
+                    <div class="stats-grid" id="statsGrid">
+                        </div>
+
+                    <div class="card">
+                        <h2>Daily Progress</h2>
+                        <progress id="dailyProgress" value="0" max="100" style="width: 100%; height: 20px;"></progress>
+                    </div>
+
+                    <div class="card">
+                        <h2>Recent Tasks</h2>
+                        <div id="recentTasksList">
+                            </div>
+                    </div>
+                </div>
+
+                <div id="tasks" class="page">
+                    <h1>Manage Tasks</h1>
+                    <div class="card">
+                        <div class="task-filters">
+                             <input type="search" id="searchInput" class="form-control" placeholder="Search tasks...">
+                             <select id="categoryFilter" class="form-control">
+                                 <option value="all">All Categories</option>
+                             </select>
+                             <select id="priorityFilter" class="form-control">
+                                <option value="all">All Priorities</option>
+                                <option value="High">High</option>
+                                <option value="Medium">Medium</option>
+                                <option value="Low">Low</option>
+                             </select>
+                             <select id="statusFilter" class="form-control">
+                                <option value="all">All Statuses</option>
+                                <option value="completed">Completed</option>
+                                <option value="pending">Pending</option>
+                             </select>
+                        </div>
+                        <div id="taskList">
+                            </div>
+                    </div>
+                </div>
+
+                <div id="analytics" class="page">
+                    <h1>Analytics</h1>
+                    <p class="text-secondary">Visualize your productivity.</p>
+                     <div class="card">
+                        <h2>Task Distribution by Category</h2>
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                     <div class="card">
+                        <h2>Completion Trends (Last 7 Days)</h2>
+                        <canvas id="completionChart"></canvas>
+                    </div>
+                </div>
+
+                <div id="settings" class="page">
+                    <h1>Settings</h1>
+                    <div class="card">
+                        <h2>Theme</h2>
+                        <div class="theme-switch-wrapper" style="justify-content: space-between; padding: 1rem 0;">
+                            <span>Toggle between light and dark mode.</span>
+                            <div style="display: flex; align-items:center;">
+                                <i class="material-icons">wb_sunny</i>
+                                <label class="theme-switch">
+                                    <input type="checkbox" id="theme-toggle-settings">
+                                    <span class="slider"></span>
+                                </label>
+                                <i class="material-icons">nights_stay</i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h2>Categories</h2>
+                        <div id="categoryManagement">
+                            <input type="text" id="newCategoryInput" class="form-control" placeholder="New category name">
+                            <button id="addCategoryBtn" class="btn btn-primary" style="margin-top: 0.5rem;">Add Category</button>
+                        </div>
+                        <ul id="categoryList" style="list-style-type: none; margin-top: 1rem;"></ul>
+                    </div>
+                    <div class="card">
+                        <h2>Data Management</h2>
+                        <button id="exportDataBtn" class="btn btn-primary">Export Data as JSON</button>
+                        <button id="clearDataBtn" class="btn btn-danger" style="margin-left: 1rem;">Clear All Data</button>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <button class="fab" id="addTaskFab"><i class="material-icons">add</i></button>
+
+    <div id="taskModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Task</h2>
+                <button class="btn-icon" id="closeModalBtn">&times;</button>
+            </div>
+            <form id="taskForm">
+                <input type="hidden" id="taskId">
+                <div class="form-group">
+                    <label for="taskTitle">Title</label>
+                    <input type="text" id="taskTitle" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="taskDesc">Description</label>
+                    <textarea id="taskDesc" class="form-control" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="taskDueDate">Due Date</label>
+                    <input type="date" id="taskDueDate" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="taskPriority">Priority</label>
+                    <select id="taskPriority" class="form-control">
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="taskCategory">Category</label>
+                    <select id="taskCategory" class="form-control">
+                        </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Task</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,429 @@
+/* --- 1. General Styling & CSS Variables --- */
+:root {
+    --primary-color: #2196F3;
+    --secondary-color: #FF9800;
+    --accent-color: #4CAF50;
+    --danger-color: #f44336;
+    
+    --bg-light: #FAFAFA;
+    --bg-dark: #121212;
+    --surface-light: #FFFFFF;
+    --surface-dark: #1E1E1E;
+    --text-primary-light: #212121;
+    --text-primary-dark: #FFFFFF;
+    --text-secondary-light: #757575;
+    --text-secondary-dark: #BDBDBD;
+    
+    --font-heading: 'Roboto', sans-serif;
+    --font-body: 'Roboto', sans-serif;
+    --font-mono: 'Roboto Mono', monospace;
+
+    --shadow: 0 2px 4px rgba(0,0,0,0.1);
+    --border-radius: 8px;
+}
+
+[data-theme="dark"] {
+    --bg-color: var(--bg-dark);
+    --surface-color: var(--surface-dark);
+    --text-primary-color: var(--text-primary-dark);
+    --text-secondary-color: var(--text-secondary-dark);
+    --border-color: #424242;
+}
+
+[data-theme="light"] {
+    --bg-color: var(--bg-light);
+    --surface-color: var(--surface-light);
+    --text-primary-color: var(--text-primary-light);
+    --text-secondary-color: var(--text-secondary-light);
+    --border-color: #E0E0E0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    font-family: var(--font-body);
+    background-color: var(--bg-color);
+    color: var(--text-primary-color);
+    line-height: 1.6;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.app-container {
+    display: flex;
+    height: 100vh;
+}
+
+main {
+    flex-grow: 1;
+    padding: 2rem;
+    overflow-y: auto;
+}
+
+/* --- 2. Reusable Components --- */
+.page {
+    display: none;
+}
+.page.active {
+    display: block;
+    animation: fadeIn 0.5s;
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.card {
+    background-color: var(--surface-color);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    transition: background-color 0.3s;
+}
+
+.btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-weight: 500;
+    font-family: var(--font-heading);
+    transition: background-color 0.2s, transform 0.2s;
+}
+.btn:hover {
+    transform: translateY(-2px);
+}
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+.btn-secondary {
+    background-color: var(--secondary-color);
+    color: white;
+}
+.btn-danger {
+    background-color: var(--danger-color);
+    color: white;
+}
+.btn-icon {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.btn-icon:hover {
+    background-color: rgba(0,0,0,0.1);
+}
+.btn-icon .material-icons {
+    color: var(--text-secondary-color);
+}
+
+.fab {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: var(--secondary-color);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    border: none;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+/* Form elements */
+.form-group {
+    margin-bottom: 1rem;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--text-secondary-color);
+}
+.form-control {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    background-color: var(--bg-color);
+    color: var(--text-primary-color);
+    font-size: 1rem;
+}
+
+/* --- 3. Header & Navigation --- */
+.header {
+    width: 100%;
+    padding: 1rem 2rem;
+    background-color: var(--surface-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+}
+.logo .material-icons {
+    margin-right: 0.5rem;
+}
+
+.header-controls {
+    display: flex;
+    align-items: center;
+}
+
+/* Theme Toggle Switch */
+.theme-switch-wrapper {
+    display: flex;
+    align-items: center;
+}
+.theme-switch {
+    display: inline-block;
+    height: 24px;
+    position: relative;
+    width: 44px;
+    margin: 0 1rem;
+}
+.theme-switch input { display: none; }
+.slider {
+    background-color: #ccc;
+    bottom: 0;
+    cursor: pointer;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    transition: .4s;
+    border-radius: 34px;
+}
+.slider:before {
+    background-color: #fff;
+    bottom: 4px;
+    content: "";
+    height: 16px;
+    left: 4px;
+    position: absolute;
+    transition: .4s;
+    width: 16px;
+    border-radius: 50%;
+}
+input:checked + .slider {
+    background-color: var(--primary-color);
+}
+input:checked + .slider:before {
+    transform: translateX(20px);
+}
+
+/* Main Navigation */
+.main-nav {
+    min-width: 240px;
+    background: var(--surface-color);
+    padding-top: 2rem;
+    transition: transform 0.3s ease-in-out;
+}
+.nav-link {
+    display: flex;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    color: var(--text-secondary-color);
+    text-decoration: none;
+    font-weight: 500;
+}
+.nav-link:hover, .nav-link.active {
+    background-color: rgba(33, 150, 243, 0.1);
+    color: var(--primary-color);
+}
+.nav-link .material-icons {
+    margin-right: 1rem;
+}
+.nav-logo {
+    padding: 0 1.5rem 2rem 1.5rem;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+}
+.nav-logo .material-icons {
+     margin-right: 0.5rem;
+}
+.mobile-header { display: none; }
+
+/* --- 4. Page Specific Styles --- */
+/* Dashboard */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+.stat-card {
+    text-align: center;
+}
+.stat-card .value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+.stat-card .label {
+    color: var(--text-secondary-color);
+}
+
+/* Tasks Page */
+.task-filters {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.task-filters input, .task-filters select {
+    flex-grow: 1;
+}
+.task-list-item {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.2s;
+}
+.task-list-item:hover {
+    background-color: rgba(0,0,0,0.03);
+}
+.task-list-item.completed .task-title {
+    text-decoration: line-through;
+    color: var(--text-secondary-color);
+}
+.task-info {
+    flex-grow: 1;
+    margin-left: 1rem;
+}
+.task-title {
+    font-weight: 500;
+}
+.task-meta {
+    font-size: 0.85rem;
+    color: var(--text-secondary-color);
+    display: flex;
+    gap: 1rem;
+}
+.priority-indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 0.5rem;
+}
+.priority-High { background-color: var(--danger-color); }
+.priority-Medium { background-color: var(--secondary-color); }
+.priority-Low { background-color: var(--accent-color); }
+
+.task-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* Modal for Add/Edit Task */
+.modal {
+    position: fixed;
+    z-index: 1001;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.5);
+    display: none; /* Hidden by default */
+    align-items: center;
+    justify-content: center;
+}
+.modal-content {
+    background-color: var(--surface-color);
+    margin: auto;
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    width: 90%;
+    max-width: 500px;
+    animation: slideIn 0.3s;
+}
+@keyframes slideIn {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+.modal-header h2 {
+    margin: 0;
+}
+
+/* --- 5. Responsive Design --- */
+@media (max-width: 768px) {
+    .app-container {
+        flex-direction: column;
+    }
+    .main-nav {
+        position: fixed;
+        left: 0;
+        top: 0;
+        height: 100%;
+        z-index: 1002;
+        transform: translateX(-100%);
+        box-shadow: 4px 0 8px rgba(0,0,0,0.1);
+    }
+    .main-nav.open {
+        transform: translateX(0);
+    }
+    .mobile-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem;
+        background-color: var(--surface-color);
+        box-shadow: var(--shadow);
+    }
+    main {
+        padding: 1rem;
+    }
+    .fab {
+        bottom: 1rem;
+        right: 1rem;
+    }
+    .nav-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.5);
+        z-index: 1001;
+        display: none;
+    }
+    .nav-overlay.open {
+        display: block;
+    }
+}
